@@ -1,6 +1,7 @@
 package middlewares
 
 import (
+	"automation-project/configs"
 	"net/http"
 	"strings"
 
@@ -8,7 +9,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var jwtSecret = []byte("rahasia-super-aman")
+var jwtSecret = []byte(configs.JwtSecretEnv)
 
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {

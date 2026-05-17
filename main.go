@@ -4,12 +4,21 @@ import (
 	"automation-project/handlers"
 	"automation-project/middlewares"
 	"fmt"
+	"log"
 
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 )
 
 func main() {
 	fmt.Println("Automation Running")
+
+	// load file .env
+	err := godotenv.Load()
+
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
 
 	r := gin.Default()
 

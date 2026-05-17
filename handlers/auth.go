@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"automation-project/configs"
 	"automation-project/models"
 	"net/http"
 	"time"
@@ -10,7 +11,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-var jwtSecret = []byte("thesecretKey")
+var jwtSecret = []byte(configs.JwtSecretEnv)
 
 func Register(c *gin.Context) {
 	var input struct {
