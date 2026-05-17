@@ -26,14 +26,14 @@ func Register(c *gin.Context) {
 	// check if email is exist
 	for _, u := range models.Users {
 		if u.Email == input.Email {
-			c.JSON(http.StatusConflict, gin.H{"error": "Email Sudah Terdaftar"})
+			c.JSON(http.StatusConflict, gin.H{"error": "Email already registered"})
 			return
 		}
 	}
 
 	hashed, err := bcrypt.GenerateFromPassword([]byte(input.Password), bcrypt.DefaultCost)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal Memproses Password"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to hash password"})
 		return
 	}
 
@@ -75,13 +75,13 @@ func Login(c *gin.Context) {
 	}
 
 	if found == nil {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "Email atau password salah"})
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Email or password wrong"})
 		return
 	}
 
 	// Verification password
 	if err := bcrypt.CompareHashAndPassword([]byte(found.Password), []byte(input.Password)); err != nil {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "Email atau password salah"})
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Email or password wrong"})
 	}
 
 	// create JWT Token
@@ -93,12 +93,12 @@ func Login(c *gin.Context) {
 
 	tokenString, err := token.SignedString(jwtSecret)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal Membuat Token"})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create token"})
 		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"message": "Login Berhasil",
+		"message": "Login successful",
 		"token":   tokenString,
 	})
 }
